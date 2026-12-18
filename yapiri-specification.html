@@ -12,10 +12,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- PRIMARY SEO -->
-<title>Yapiri Script Specification — Kokborok Unicode & Glyph Rules</title>
-<meta name="title" content="Yapiri Script Specification — Kokborok Unicode & Glyph Rules">
-<meta name="description" content="The official technical specification for the Yapiri script for Kokborok: full glyph inventory, Unicode PUA mapping (U+F1CA0–U+F1CFF), phonemic rules, OpenType features, and romanization. For linguists, font engineers, and developers.">
-<meta name="keywords" content="Yapiri specification, Kokborok script Unicode, Kokborok PUA mapping, Kokborok alphabet codepoints, Yapiri glyph inventory, Kokborok phonemic alphabet, Kokborok writing system spec, Kokborok IPA, Kokborok OpenType font, indigenous Kokborok script, Kokborok romanization, Tiprasascript">
+<title>Yapiri Script Specification — Glyphs, PUA Encoding & Rules</title>
+<meta name="title" content="Yapiri Script Specification — Glyphs, PUA Encoding & Rules">
+<meta name="description" content="The technical specification for the Yapiri script, a script proposed for Kokborok: full glyph inventory, Unicode PUA mapping (U+F1CA0–U+F1CFF), phonemic rules, OpenType features, and romanization. For linguists, font engineers, and developers.">
+<meta name="keywords" content="Yapiri specification, Kokborok PUA mapping, Kokborok alphabet codepoints, Yapiri glyph inventory, Kokborok phonemic alphabet, Kokborok writing system spec, Kokborok IPA, Kokborok OpenType font, Kokborok romanization, Tiprasa script">
 <meta name="author" content="Animesh Debbarma">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://yapiriscript.com/yapiri-specification.html">
@@ -24,7 +24,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Yapiri Script">
 <meta property="og:url" content="https://yapiriscript.com/yapiri-specification.html">
-<meta property="og:title" content="Yapiri Script Specification — Kokborok Unicode & Glyph Rules">
+<meta property="og:title" content="Yapiri Script Specification — Glyphs, PUA Encoding & Rules">
 <meta property="og:description" content="A deep dive into the architecture of Yapiri: glyph inventory, Unicode PUA mapping, phonemic rules, and OpenType features. Essential for developers and linguists working with the Kokborok language.">
 <meta property="og:image" content="https://yapiriscript.com/assets/images/og-image.png">
 <meta property="og:image:alt" content="Yapiri script technical specification for the Kokborok language">
@@ -33,7 +33,7 @@
 <!-- TWITTER / X -->
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:url" content="https://yapiriscript.com/yapiri-specification.html">
-<meta property="twitter:title" content="Yapiri Script Specification — Kokborok Unicode & Glyph Rules">
+<meta property="twitter:title" content="Yapiri Script Specification — Glyphs, PUA Encoding & Rules">
 <meta property="twitter:description" content="Character codes, phonemic mappings, PUA encoding, and OpenType rules for the Yapiri alphabet for Kokborok.">
 <meta property="twitter:image" content="https://yapiriscript.com/assets/images/twitter-image.png">
 <meta property="twitter:image:alt" content="Yapiri script technical specification for the Kokborok language">
@@ -54,12 +54,12 @@
       "@id": "https://yapiriscript.com/yapiri-specification.html#techarticle",
       "headline": "Yapiri Script Specification v2.1",
       "name": "Yapiri Script Technical Specification",
-      "description": "The official technical specification for the Yapiri script for Kokborok: glyph inventory, Unicode PUA mapping, phonemic rules, OpenType features, and romanization.",
+      "description": "The technical specification for the Yapiri script, a script proposed for Kokborok: glyph inventory, Unicode PUA mapping, phonemic rules, OpenType features, and romanization.",
       "url": "https://yapiriscript.com/yapiri-specification.html",
       "image": "https://yapiriscript.com/assets/images/og-image.png",
       "inLanguage": "en",
       "datePublished": "2026-05-01",
-      "dateModified": "2026-10-26",
+      "dateModified": "2026-12-18",
       "author": { "@type": "Person", "name": "Animesh Debbarma" },
       "publisher": { "@type": "Person", "name": "Animesh Debbarma" },
       "about": {
@@ -70,7 +70,7 @@
       },
       "version": "2.1",
       "proficiencyLevel": "Expert",
-      "keywords": "Kokborok script, Unicode PUA, phonemic alphabet, glyph inventory, OpenType, Yapiri"
+      "keywords": "Yapiri script, Unicode PUA, phonemic alphabet, glyph inventory, OpenType, Yapiri"
     },
     {
       "@type": "BreadcrumbList",
@@ -332,7 +332,7 @@
   <div class="toc-version">
     Yapiri Script Spec<br>
     Version 2.1 · October 2026<br>
-    Tiprasa Language Project<br>
+    Yapiri Project<br>
     Tripura, India
   </div>
 </aside>
@@ -344,7 +344,7 @@
   <header class="spec-hero" id="overview">
     <p class="spec-eyebrow">Technical Specification</p>
     <h1 class="spec-title">Yapiri <span>Script</span></h1>
-    <p class="spec-subtitle">A complete formal description of the Yapiri writing system for Kokborok — covering glyph inventory, phonological mapping, PUA encoding, OpenType layout, and design rationale.</p>
+    <p class="spec-subtitle">A complete formal description of the Yapiri writing system proposed for Kokborok — covering glyph inventory, phonological mapping, PUA encoding, OpenType layout, and design rationale.</p>
     <div class="spec-meta-row">
       <div class="spec-meta-item"><span class="spec-meta-label">Version</span><span class="spec-meta-value">2.1 — October 2026</span></div>
       <div class="spec-meta-item"><span class="spec-meta-label">Language</span><span class="spec-meta-value">Kokborok (Tiprasa)</span></div>
@@ -362,8 +362,8 @@
     <h2 class="section-heading reveal">Introduction</h2>
     <div class="spec-body reveal">
       <p>Yapiri (<em style="font-family:'Yapiri',serif;font-style:normal;">&#xF1CBA;&#xF1CA0;&#xF1CA7;&#xF1CA2;&#xF1CB7;&#xF1CA2;</em>) is an original writing system created for the <strong>Kokborok language</strong>, the mother tongue of the Tiprasa people of Tripura, Northeast India. The name <em>yapiri</em> means "<span class="tip" data-tip="lit. footsteps in Kokborok">footprints</span>" in Kokborok, reflecting the essential nature of all writing: traces of a living voice, preserved across time.</p>
-      <p>Kokborok is a Tibeto-Burman language spoken by approximately one million people. It has historically been written in the <strong>Bengali script</strong>, and more recently in the <strong>Roman script</strong> — neither of which maps cleanly to Kokborok phonology. Several dedicated scripts have been proposed over the decades (including Aima and Kókmari), but none has achieved broad adoption. Yapiri represents a new effort: a script designed from first principles, shaped entirely by the phonological requirements of the language.</p>
-      <p>This document constitutes the authoritative technical specification for the Yapiri script, version 2.1. It is intended for linguists, font engineers, software developers, keyboard layout designers, educators, and community members who wish to understand, implement, or extend the system.</p>
+      <p>Kokborok is a Tibeto-Burman language spoken by approximately one million people. It has historically been written in the <strong>Bengali script</strong>, and more recently in the <strong>Roman script</strong> — neither of which maps cleanly to Kokborok phonology. Several dedicated scripts have been proposed over the decades (including Koloma, Aima, Kokmari and Hachukma), but none has achieved broad adoption. Yapiri is a further proposal in that line: a script designed from first principles around the phonological requirements of the language. It has not yet been adopted by any institution.</p>
+      <p>This document defines the Yapiri script, version 2.1, as proposed by its author. It is not a standard issued by any standards body. It is intended for linguists, font engineers, software developers, keyboard layout designers, educators, and community members who wish to understand, implement, or extend the system.</p>
     </div>
     <div class="stat-grid reveal">
       <div class="stat-cell"><span class="stat-num">45</span><span class="stat-lbl">Total Characters</span></div>
@@ -385,7 +385,7 @@
       <p><strong>Systematic visual grammar.</strong> Related phonemes share visual elements. Aspirated consonants are derived from their plain counterparts through a consistent modification. Voiced pairs of voiceless stops share structural DNA. This makes the script learnable as a system rather than a set of arbitrary symbols.</p>
       <p><strong>Phonemic alphabet structure.</strong> Yapiri is a <em>phonemic alphabet</em>: every character — whether consonant or vowel — is a full, independent letter representing exactly one phoneme. There are no inherent vowels, no combining diacritics for vowels, and no hidden sounds. Every sound heard in a word must be written explicitly.</p>
       <p><strong>Visual elegance.</strong> Glyphs were drawn by hand in Inkscape using Bézier curves with rounded linecaps and linejoin, producing an aesthetic that is organic without being decorative. The script is designed to look natural at both display and text sizes.</p>
-      <p><strong>Digital-first design.</strong> Yapiri was built for the digital age from the start. The font is distributed as TTF/WOFF2 with full OpenType GPOS/GSUB support. PUA encoding ensures compatibility across all Unicode-compliant software. Keyboard input tools are provided alongside the font.</p>
+      <p><strong>Digital-first design.</strong> Yapiri was built for the digital age from the start. The font is distributed as TTF/WOFF2 with full OpenType GPOS/GSUB support. PUA encoding avoids clashing with assigned Unicode characters, though the Yapiri font must be installed for the text to display. Keyboard input tools are provided alongside the font.</p>
     </div>
   </section>
   
@@ -437,7 +437,7 @@
           <tr><td class="td-roman">Scalability</td><td class="td-note">Because all glyphs share the same metrics, the script renders predictably at any font size — from a 10pt body paragraph to a 120pt display headline — without individual characters appearing disproportionate.</td></tr>
           <tr><td class="td-roman">Extensibility</td><td class="td-note">New characters — such as future loanword additions or variant forms — can be designed to match the existing grammar precisely. The design system functions as a specification in itself.</td></tr>
           <tr><td class="td-roman">Digital Typography</td><td class="td-note">Consistent advance widths and vertical metrics simplify OpenType GPOS anchor placement, reduce layout irregularities in typesetting applications, and make web font rendering stable across operating systems.</td></tr>
-          <tr><td class="td-roman">Unicode Readiness</td><td class="td-note">A clearly defined and internally consistent design grammar strengthens a Unicode proposal by demonstrating that the script was engineered — not improvised. The UTC considers design coherence when evaluating new script submissions.</td></tr>
+          <tr><td class="td-roman">Unicode Readiness</td><td class="td-note">A clearly defined and internally consistent design grammar may strengthen a future Unicode proposal by demonstrating that the script was engineered — not improvised.</td></tr>
         </tbody>
       </table>
     </div>
@@ -685,7 +685,7 @@
     <div class="gold-line reveal"></div>
     <h2 class="section-heading reveal">Unicode &amp; <em>PUA Mapping</em></h2>
     <div class="spec-body reveal">
-      <p>Yapiri is currently encoded in the <strong>Unicode Supplementary Private Use Area-A (Plane 15)</strong>, occupying a block of 96 codepoints from <strong>U+F1CA0 to U+F1CFF</strong>, of which 45 are currently assigned. The PUA is a permanent part of the Unicode standard reserved for scripts and characters that have not yet received official Unicode allocations.</p>
+      <p>Yapiri is currently encoded in the <strong>Unicode Supplementary Private Use Area-A (Plane 15)</strong>, occupying a block of 96 codepoints from <strong>U+F1CA0 to U+F1CFF</strong>, of which 45 are currently assigned. The PUA is a range that Unicode permanently leaves unassigned for private agreements; scripts still in development commonly use it by convention.</p>
       <p>The block is organized in sequential order: vowels first (U+F1CA0–U+F1CA5), consonants (U+F1CA7–U+F1CBD), numerals (U+F1CC0–U+F1CC9), punctuation (U+F1CCB–U+F1CCF), and the high tone mark (U+F1CD1). Reserved gaps are left between blocks to accommodate future additions without disturbing existing assignments.</p>
     </div>
     <div class="spec-table-wrap reveal">
@@ -708,6 +708,7 @@
       <strong>Global note:</strong> All Yapiri characters now reside within the single Plane 15 block. No standard combining marks or BMP PUA codepoints are required to render Yapiri text — the font is fully self-contained within U+F1CA0–U+F1CFF.
     </div>
     <div class="callout gold reveal"><strong>PUA stability notice:</strong> These codepoint assignments are stable for the 2.x series (version 2.0 and its minor revisions) and will not be changed without a major version revision. The v1.0 → v2.0 migration was itself such a major revision, undertaken specifically to deconflict the encoding before wider adoption. Any future official Unicode encoding will be issued as a separate encoding with a migration path documented in this specification.</div>
+    <div class="callout gold reveal"><strong>UCSUR registration (June 2026):</strong> The block U+F1CA0–U+F1CFF is registered for Yapiri in the Under-ConScript Unicode Registry (UCSUR), a volunteer-run registry of codepoint conventions for constructed scripts. UCSUR is separate from the Unicode Standard: registration records a shared Private Use Area convention. It is not Unicode approval, and it is not an endorsement of the script.</div>
     <div class="callout gold reveal"><strong>Version 2.1 (October 2026) — Rule R6 revised:</strong> R6 previously stated that the consonant w appears only word-initially and that a romanized &lsquo;w&rsquo; anywhere else in a word is always the schwa. It now follows the sound&rsquo;s role in the syllable: w is the consonant wherever it begins a syllable (at the start of a word, or directly after a vowel, as in <em>awar</em>), and the schwa only after a consonant. Texts converted under the 2.0 wording may differ for words with a w between two vowels. No codepoints, glyphs or font data changed in this revision.</div>
     <div class="spec-body reveal">
       <p>To render Yapiri text, the <strong>Yapiri TTF font</strong> must be installed. Without it, PUA codepoints render as boxes or missing glyph indicators in all applications. This is normal behavior for PUA-encoded scripts and is not a font error.</p>
@@ -818,10 +819,10 @@
     </div>
     <div class="timeline reveal">
       <div class="timeline-item"><div class="tl-num">1</div><div class="tl-body"><div class="tl-phase">Phase 1 · Complete</div><div class="tl-title">Font &amp; PUA Release</div><div class="tl-desc">Public release of the Yapiri TTF font, web keyboard tool, and this specification. Establishes the script in the public record. In v2.0 the encoding was migrated to the Plane 15 PUA block (U+F1CA0–U+F1CFF) to deconflict from existing BMP PUA conventions.</div></div></div>
-      <div class="timeline-item"><div class="tl-num">2</div><div class="tl-body"><div class="tl-phase">Phase 2 · In Progress</div><div class="tl-title">Community &amp; Institutional Adoption</div><div class="tl-desc">Outreach to Kokborok educators, publishers, and government bodies in Tripura. Building a user base is a prerequisite for Unicode acceptance — the UTC requires demonstrated real-world use.</div></div></div>
-      <div class="timeline-item"><div class="tl-num">3</div><div class="tl-body"><div class="tl-phase">Phase 3 · Complete</div><div class="tl-title">Omniglot &amp; UCSUR Listing</div><div class="tl-desc">Submission to omniglot.com and UCSUR registration at kreativekorp.com, the standard reference directories for the world's writing systems.</div></div></div>
+      <div class="timeline-item"><div class="tl-num">2</div><div class="tl-body"><div class="tl-phase">Phase 2 · In Progress</div><div class="tl-title">Community &amp; Institutional Adoption</div><div class="tl-desc">Outreach to Kokborok educators, publishers, and government bodies in Tripura. Building a user base is a prerequisite for Unicode acceptance — the UTC expects evidence of real-world use.</div></div></div>
+      <div class="timeline-item"><div class="tl-num">3</div><div class="tl-body"><div class="tl-phase">Phase 3 · Complete</div><div class="tl-title">Omniglot &amp; UCSUR Listing</div><div class="tl-desc">Submission to omniglot.com and UCSUR registration at kreativekorp.com — public reference directories for constructed scripts. UCSUR is a volunteer-run registry separate from Unicode, and a listing is not an endorsement.</div></div></div>
       <div class="timeline-item"><div class="tl-num">4</div><div class="tl-body"><div class="tl-phase">Phase 4</div><div class="tl-title">Unicode Proposal Drafting</div><div class="tl-desc">Preparation of a formal Unicode proposal document following UTC guidelines, including character repertoire, properties, and collation order. Engagement with SEI at UC Berkeley for expert support.</div></div></div>
-      <div class="timeline-item"><div class="tl-num">5</div><div class="tl-body"><div class="tl-phase">Phase 5</div><div class="tl-title">UTC Review &amp; Encoding</div><div class="tl-desc">Formal review by the Unicode Technical Committee. Upon approval, Yapiri receives permanent Unicode codepoints. Migration documentation from PUA to official encoding will be published with this specification.</div></div></div>
+      <div class="timeline-item"><div class="tl-num">5</div><div class="tl-body"><div class="tl-phase">Phase 5</div><div class="tl-title">UTC Review &amp; Encoding</div><div class="tl-desc">Formal review by the Unicode Technical Committee. Encoding is not guaranteed; upon approval, Yapiri would receive permanent Unicode codepoints. Migration documentation from PUA to official encoding will be published with this specification.</div></div></div>
     </div>
     <div class="spec-body reveal"><p>If you are a linguist, Unicode specialist, or institutional representative interested in supporting the Yapiri Unicode submission, please reach out via the <a href="community.html">community page</a>.</p></div>
   </section>
@@ -839,6 +840,7 @@
     <div class="footer-copy">
       Created for the Kokborok language<br>
       Tiprasa people of Tripura, India<br>
+      An independent proposal · not an official script of Kokborok<br>
       © 2026 Animesh Debbarma · yapiriscript.com
     </div>
   </footer>
@@ -874,4 +876,4 @@
   document.addEventListener('keydown', e => { if(e.key==='Escape') closeMenu(); });
 </script>
 </body>
-</html>
+</html>
